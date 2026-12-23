@@ -1,0 +1,13 @@
+{
+  "name": "ypm-glass-lyrics",
+  "version": "1.4.3",
+  "private": true,
+  "type": "module",
+  "description": "Glass desktop lyrics bridge plugin for YesPlayMusic + native macOS overlay",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "build:native": "bash scripts/build.sh",
+    "build:icon": "python3 scripts/make-icon.py",
+    "package": "bash scripts/package.sh"
+  }
+}

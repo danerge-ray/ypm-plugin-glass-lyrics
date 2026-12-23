@@ -1,0 +1,78 @@
+{
+  "id": "leiyu.glasslyrics",
+  "name": "玻璃桌面歌词",
+  "version": "1.4.3",
+  "description": "单行液态玻璃桌面歌词：双色播放进度、超长循环轮播；设置页可选颜色，桌面歌词右键可调宽度、字号和锁定。",
+  "author": { "name": "lei.yu" },
+  "icon": "icon.png",
+  "minAppVersion": "3.1.0",
+  "main": "index.js",
+  "permissions": {
+    "player": ["state", "lyrics"],
+    "process": ["runtime/glass-lyrics", "/bin/chmod"]
+  },
+  "settings": [
+    {
+      "key": "visible",
+      "label": "显示桌面歌词",
+      "type": "boolean",
+      "default": true,
+      "help": "关闭后隐藏浮窗但保留进程与同步状态，重新开启立即恢复；无需操作菜单栏。"
+    },
+    {
+      "key": "textColor",
+      "label": "已播放歌词颜色",
+      "type": "select",
+      "default": "#FFFFFF",
+      "options": [
+        { "value": "#FFFFFF", "label": "纯白" },
+        { "value": "#FFD166", "label": "暖金" },
+        { "value": "#7FE7FF", "label": "冰蓝" },
+        { "value": "#FF9BC2", "label": "樱粉" },
+        { "value": "#8CFFC1", "label": "薄荷" },
+        { "value": "#FFB36B", "label": "蜜桃橙" }
+      ],
+      "help": "当前句已唱到部分使用的颜色，直接按名称选择；也可在桌面歌词上右键切换。"
+    },
+    {
+      "key": "unplayedColor",
+      "label": "未播放歌词颜色",
+      "type": "select",
+      "default": "#FFFFFFA6",
+      "options": [
+        { "value": "#FFFFFFA6", "label": "半透明白 · 65%" },
+        { "value": "#FFFFFF73", "label": "更淡的白 · 45%" },
+        { "value": "#FFFFFFCC", "label": "清晰白 · 80%" },
+        { "value": "#FFE8C7A6", "label": "暖米色 · 65%" },
+        { "value": "#BFE9FFA6", "label": "冰蓝 · 65%" },
+        { "value": "#FFC7DDA6", "label": "樱粉 · 65%" }
+      ],
+      "help": "当前句尚未唱到部分的颜色，透明度已经包含在选项里，不用填写色值；也可在桌面歌词上右键切换。"
+    },
+    {
+      "key": "marquee",
+      "label": "超长歌词轮播滚动",
+      "type": "boolean",
+      "default": true,
+      "help": "开启后超出浮窗宽度的当前句以无缝循环跑马灯滚动；关闭后单行从左侧截断并在右端渐隐。"
+    },
+    {
+      "key": "fontSize",
+      "label": "字体大小（px）",
+      "default": "32",
+      "help": "16–96，默认 32。修改后浮窗会立即调整高度。"
+    },
+    {
+      "key": "width",
+      "label": "浮窗最大宽度（px）",
+      "default": "720",
+      "help": "280–2000，默认 720。短句会自动收缩到文字宽度；超过此宽度才进入单行轮播。"
+    },
+    {
+      "key": "locked",
+      "label": "锁定位置（禁止拖动）",
+      "type": "boolean",
+      "help": "开启后浮窗固定在当前位置、不能拖动；仍可右键打开菜单解锁。默认关闭。"
+    }
+  ]
+}
